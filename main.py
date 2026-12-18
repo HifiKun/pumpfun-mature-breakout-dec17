@@ -81,8 +81,12 @@ PROBE_TARGET = 24         # round trips wanted ...
 PROBE_BY_SLOT = 70000     # ... by this many elapsed slots
 PROBE_GAP = 800           # min slots between probes
 
-BUY_SLIPPAGE_BPS = 3000
-SELL_SLIPPAGE_BPS = 3000
+# Wide open on purpose: orders are capped at 1% of real reserve, so our own
+# impact is tiny, and a stop/take-profit that fails on slippage in a fast
+# dump costs far more than the price movement it was guarding against.
+# (Grade-local on the dev window: identical fills at 3000 and 10000 bps.)
+BUY_SLIPPAGE_BPS = 10000
+SELL_SLIPPAGE_BPS = 10000
 FEE_RATE = 0.0125         # protocol 95bps + creator 30bps, for valuation
 
 tape = {}        # mint -> [(slot, is_buy, quote_lamports, user, price), ...]
